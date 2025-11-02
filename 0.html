@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Kik App</title>
+
+<link rel="manifest" href="/manifest.json"> 
+
+<style>
+  /* تنسيقات الشاشة والخلفية */
+  body { margin:0; background:black; overflow:hidden; }
+  /* الفيديو يغطي الشاشة بالكامل */
+  video { width:100vw; height:100vh; object-fit:cover; display:block; }
+
+  /* مكان زر الصورة */
+  #imageButton {
+    position:absolute;
+    bottom:10%; 
+    left:50%;
+    transform:translateX(-50%);
+    display:none; 
+    width:120px; 
+    height:auto;
+    cursor:pointer;
+    border: 4px solid white; 
+    border-radius: 8px;
+    transition: transform 0.2s; 
+  }
+
+  #imageButton:hover {
+      transform: translateX(-50%) scale(1.05); 
+  }
+</style>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      // هذا الكود يسجل ملف pwabuilder-sw.js 
+      navigator.serviceWorker.register('/pwabuilder-sw.js').then(registration => {
+        console.log('Service Worker registered: ', registration);
+      }).catch(error => {
+        console.log('Service Worker registration failed: ', error);
+      });
+    });
+  }
+</script>
+
+</head>
+<body>
+
+<video id="video" autoplay muted>
+  <source src="11.mp4" type="video/mp4">
+  متصفحك لا يدعم صيغة الفيديو.
+</video>
+
+<img id="imageButton" src="22.jpg" onclick="buttonClicked()">
+
+<script>
+const video = document.getElementById('video');
+const button = document.getElementById('imageButton');
+
+// ظهور الزر بعد 10 ثواني 
+setTimeout(() => { 
+    button.style.display = 'block'; 
+}, 10000); 
+
+// عند الضغط على الصورة
+function buttonClicked() {
+  // 1. إخفاء الزر فوراً
+  button.style.display = 'none'; 
+  
+  // 2. إيقاف الفيديو الحالي (اختياري)
+  video.pause();
+
+  // 3. تغيير مصدر الفيديو
+  video.src = '111.mp4'; 
+  
+  // 4. تحميل المحتوى الجديد وتأكيده للتشغيل السليم
+  video.load(); 
+
+  // 5. تشغيل الفيديو الجديد
+  video.play().catch(error => {
+    // معالجة الخطأ لو المتصفح رفض يشغل الفيديو (لأي سبب)
+    console.error("فشل في تشغيل الفيديو الثاني:", error);
+  });
+}
+</script>
+
+</body>
+</html>
